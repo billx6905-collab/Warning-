@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Winnie ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Canvas for floating stars and hearts -->
+    <canvas id="particleCanvas"></canvas>
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="container">
+        <!-- SCREEN 1: Welcome Fade In -->
+        <div class="screen active" id="screen1">
+            <div class="card">
+                <div class="glowing-heart">❤️</div>
+                <h1>Hey Mannat...</h1>
+                <p class="subtitle">I made something incredibly special just for you. Take a deep breath, clear your mind, and click below when you're ready to step into our world.</p>
+                <button class="btn pulse-effect" onclick="nextScreen(2)">Start Here ✨</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Our Story (Longer Interactive Mobile Timeline) -->
+        <div class="screen" id="screen2">
+            <div class="card wide-card">
+                <h2>Our Beautiful Journey</h2>
+                <p class="section-desc">It's crazy looking back at how perfectly everything aligned for us, my Kuchipuchikuuu. Every single moment holds a piece of my heart.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">March 16</span>
+                            <h3>The First Spark ⚡</h3>
+                            <p>We started talking on Boo. Out of millions of people, our paths crossed, completely unaware of how much our lives were about to change.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">March 18</span>
+                            <h3>Moving to Instagram 📸</h3>
+                            <p>Just two days later, we shifted to Insta. The late-night texts, the shared reels, and effortless vibes were already becoming the best part of my day.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">March 23</span>
+                            <h3>Stuck in My Head 🎵</h3>
+                            <p>This was the exact time your voice got completely stuck in my head. I found myself replaying your voice notes and counting down the minutes until I could hear you speak again.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">March 29</span>
+                            <h3>Inseparable Energies 💞</h3>
+                            <p>By this day, our casual conversations turned into something I couldn't go a single day without. We just clicked on a level I couldn’t even explain.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">April 04</span>
+                            <h3>Little Virtual Dates ☕</h3>
+                            <p>The shared inside jokes, matching vibes, and those sweet, random moments throughout the day. You were slowly becoming my favorite thought.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">April 10</span>
+                            <h3>The Whole Night Conversation 🌌</h3>
+                            <p>The unforgettable night. We stayed up talking through the hours, sharing everything under the stars. That's the night I knew you were the one.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">April 14</span>
+                            <h3>Lost in Your Eyes 👀✨</h3>
+                            <p>And then it happened... looking at you, I completely got lost in your eyes. Everything else around us just faded into absolute silence.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-anim">
+                        <div class="timeline-content">
+                            <span class="date">April 18</span>
+                            <h3>Completely Fell For You 💘</h3>
+                            <p>That was the final moment of realization. No turning back, no doubts. I knew my heart was entirely yours, and I had completely, deeply fallen for you.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-margin" onclick="nextScreen(3)">Keep Going ❤️</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: Deep Feelings & Apology -->
+        <div class="screen" id="screen3">
+            <div class="card regular-card">
+                <h2>To My Winnie, From My Heart...</h2>
+                <div class="letter-content">
+                    <p class="fade-paragraph">To be completely honest with you, I never thought of proposing to you at the very beginning. We were just talking, just flowing. But day by day, moment by moment, you became someone I love more deeply than words can ever capture.</p>
+                    <p class="fade-paragraph highlights">I know I hurt you sometimes. It breaks me to think about it, but please know it is <em>never</em> intentional. I am so incredibly sorry for the times I've fallen short, my love.</p>
+                    <p class="fade-paragraph">I know we'll fight in the future. I know we'll get mad, get stubborn, and test each other. But if there’s one absolute certainty in my soul, it’s this: <strong>I never want to give up on us.</strong> I want to hold through every storm, always.</p>
+                </div>
+                <button class="btn" onclick="nextScreen(4)">Next ➔</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: Suspense Warning -->
+        <div class="screen" id="screen4">
+            <div class="card warning-card">
+                <div class="warning-icon">⚠️</div>
+                <h3 class="warning-title">WARNING</h3>
+                <h2 class="sub-warning">Open At Your Own Risk!</h2>
+                <p>Once you click this button, there is absolutely no turning back. Your life is about to change forever. Are you prepared for what's next, baby?</p>
+                <button class="btn warning-btn" onclick="triggerProposal()">I'm Ready, Let's See 😍</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: The Interactive Mobile Proposal -->
+        <div class="screen proposal-screen" id="screen5">
+            <div class="card proposal-card">
+                <div class="ring-box">
+                    <span class="ring-emoji">💍</span>
+                </div>
+                <h2>Mannat... Will you do me the absolute honor?</h2>
+                <p class="proposal-question">Can I be your boyfriend? 🥺👉👈</p>
+                
+                <div class="btn-group" id="proposalBtnGroup">
+                    <button class="btn success-btn" id="yes-btn" onclick="showSuccess()">YES! 💖</button>
+                    <button class="btn danger-btn" id="no-btn">No 😢</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: The Celebration Page -->
+        <div class="screen" id="screen6">
+            <div class="card success-card">
+                <div class="celebration-title">YES!!! 🎉❤️</div>
+                <div class="tulip-wrapper">
+                    <div class="tulip">🌷</div>
+                    <div class="tulip delay-1">🌷</div>
+                    <div class="tulip delay-2">🌷</div>
+                </div>
+                <h1 class="love-banner">I Love You Baby!</h1>
+                <p class="final-text">You're officially stuck with me now, Winnie! The absolute best boyfriend-girlfriend team in the entire universe! 🥰🔐🥂</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
